@@ -76,6 +76,9 @@ cmake -DEMSCRIPTEN_COMP=0 .. && make
 - A change that spans both repos is a **PR pair**: submodule PR → `WebARKitLib:dev`,
   superproject PR → `webarkit-testing:dev`. After the submodule PR merges, re-point the
   submodule at the merged `dev` tip (not at the PR branch commit).
+- `opencv/` and `opencv_contrib/` are submodules of webarkit's OpenCV forks
+  (`webarkit/opencv`, `webarkit/opencv_contrib`): do not edit them here. A change goes to the
+  fork with its own PR; then bump the submodule here.
 - Do not push, tag or open PRs unless the maintainer asks.
 - Releases are **tag only** (no GitHub Releases). Prepare the version bump; the maintainer pushes the tag.
 
@@ -96,8 +99,9 @@ cmake -DEMSCRIPTEN_COMP=0 .. && make
 
 - `.claude/settings.json` runs `.claude/hooks/protect-paths.mjs` before every `Edit`, `Write`,
   `MultiEdit` and `NotebookEdit` call. It refuses changes under `build/` and `dist/` (regenerate
-  them, see above) and under `emscripten/WebARKitLib/` (the submodule: change WebARKitLib
-  upstream, in a WebARKitLib clone with its own PR). It also checks the real path, so a symlink
+  them, see above), under `emscripten/WebARKitLib/` (the submodule: change WebARKitLib
+  upstream, in a WebARKitLib clone with its own PR) and under `opencv/` and `opencv_contrib/`
+  (the OpenCV forks: see Workflow rules). It also checks the real path, so a symlink
   or junction into those directories does not bypass it.
 - Regenerating `build/` and `dist/` is not blocked: Docker and webpack write them, not the file
   tools. The glue (`emscripten/WebARKitJS.*`, `bindings.cpp`) stays editable.

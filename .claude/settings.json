@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/protect-paths.mjs\" \"build/=AGENTS.md: build/ is generated, regenerate it, never hand-edit\" \"dist/=AGENTS.md: dist/ is generated, regenerate it, never hand-edit\" \"emscripten/WebARKitLib/=WebARKitLib AGENTS.md: the submodule is not edited here; change WebARKitLib upstream with its own PR\""
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/protect-paths.mjs\" \"build/=AGENTS.md: build/ is generated, regenerate it, never hand-edit\" \"dist/=AGENTS.md: dist/ is generated, regenerate it, never hand-edit\" \"emscripten/WebARKitLib/=WebARKitLib AGENTS.md: the submodule is not edited here; change WebARKitLib upstream with its own PR\" \"opencv/=AGENTS.md: the OpenCV forks are not edited here; change the fork with its own PR, then bump the submodule\" \"opencv_contrib/=AGENTS.md: the OpenCV forks are not edited here; change the fork with its own PR, then bump the submodule\""
           }
         ]
       }
