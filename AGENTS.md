@@ -91,3 +91,16 @@ cmake -DEMSCRIPTEN_COMP=0 .. && make
   WebARKitLib code follows that repo's own style; don't reformat the submodule from here.
 - Don't mount a host folder at `/lib` in a Linux container (it shadows system libraries) — use `/work`.
 - Performance claims need an A/B measurement (baseline build vs. change), not a single number.
+
+## Claude Code
+
+- `.claude/settings.json` runs `.claude/hooks/protect-paths.mjs` before every `Edit`, `Write`,
+  `MultiEdit` and `NotebookEdit` call. It refuses changes under `build/` and `dist/` (regenerate
+  them, see above) and under `emscripten/WebARKitLib/` (the submodule: change WebARKitLib
+  upstream, in a WebARKitLib clone with its own PR). It also checks the real path, so a symlink
+  or junction into those directories does not bypass it.
+- Regenerating `build/` and `dist/` is not blocked: Docker and webpack write them, not the file
+  tools. The glue (`emscripten/WebARKitJS.*`, `bindings.cpp`) stays editable.
+- The guard does not see edits made through Bash (`sed -i`, redirections, scripts); the rules
+  above apply to those all the same.
+- The hook is a copy of WebARKitLib's `.claude/hooks/`; change it there first, then copy it.
